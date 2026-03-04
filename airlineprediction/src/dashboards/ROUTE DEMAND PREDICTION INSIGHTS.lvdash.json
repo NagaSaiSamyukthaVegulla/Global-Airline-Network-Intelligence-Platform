@@ -1,0 +1,321 @@
+{
+  "datasets": [
+    {
+      "name": "fb3df847",
+      "displayName": "Route Demand Forecast Summary",
+      "queryLines": [
+        "select prediction,count(*) as routes from airline_gold.route_demand_pred \n",
+        "group by prediction\n",
+        "order by routes desc"
+      ]
+    },
+    {
+      "name": "e3700360",
+      "displayName": "Airline Route Demand Confidence Averages",
+      "queryLines": [
+        "select prediction,avg(prob_low) as avg_low_conf,avg(prob_medium) as avg_med_conf,avg(prob_high) as avg_high_conf from airline_gold.route_demand_pred \n",
+        "group by prediction"
+      ]
+    },
+    {
+      "name": "994e60b1",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "SELECT\n",
+        "    prediction,\n",
+        "    AVG(route_frequency) AS avg_frequency,\n",
+        "    AVG(avg_distance_km) AS avg_distance,\n",
+        "    AVG(airlines_operating) AS avg_airlines\n",
+        "FROM airline_gold.route_demand_pred\n",
+        "GROUP BY prediction"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "248b1ba9",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "8ab0d1c4",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-family:Times New Roman;font-size:18px\">**ROUTE DEMAND PREDICTION INSIGHTS**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "prediction-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fb3df847",
+                  "fields": [
+                    {
+                      "name": "prediction",
+                      "expression": "`prediction`"
+                    },
+                    {
+                      "name": "routes",
+                      "expression": "`routes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "                          PREDICTION DISTRIBUTION"
+              },
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 10
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "prediction",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "routes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "model-confidence-by-prediction",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e3700360",
+                  "fields": [
+                    {
+                      "name": "prediction",
+                      "expression": "`prediction`"
+                    },
+                    {
+                      "name": "avg_low_conf",
+                      "expression": "`avg_low_conf`"
+                    },
+                    {
+                      "name": "avg_med_conf",
+                      "expression": "`avg_med_conf`"
+                    },
+                    {
+                      "name": "avg_high_conf",
+                      "expression": "`avg_high_conf`"
+                    }
+                  ],
+                  "cubeGroupingSets": {
+                    "sets": [
+                      {},
+                      {
+                        "fieldNames": [
+                          "prediction"
+                        ]
+                      }
+                    ]
+                  },
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`prediction`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "                        MODEL CONFIDENCE BY PREDICTION"
+              },
+              "widgetType": "pivot",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "prediction"
+                  }
+                ],
+                "cell": {
+                  "type": "multi-cell",
+                  "fields": [
+                    {
+                      "fieldName": "avg_low_conf",
+                      "cellType": "text"
+                    },
+                    {
+                      "fieldName": "avg_med_conf",
+                      "cellType": "text"
+                    },
+                    {
+                      "fieldName": "avg_high_conf",
+                      "cellType": "text"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 4,
+            "width": 7,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "route-characteristics-vs-prediction",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "994e60b1",
+                  "fields": [
+                    {
+                      "name": "prediction",
+                      "expression": "`prediction`"
+                    },
+                    {
+                      "name": "avg_airlines",
+                      "expression": "`avg_airlines`"
+                    },
+                    {
+                      "name": "avg_distance",
+                      "expression": "`avg_distance`"
+                    },
+                    {
+                      "name": "avg_frequency",
+                      "expression": "`avg_frequency`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "ROUTE CHARACTERISTICS VS PREDICTION"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "prediction",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "avg_airlines"
+                    },
+                    {
+                      "fieldName": "avg_distance"
+                    },
+                    {
+                      "fieldName": "avg_frequency"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 1,
+            "width": 6,
+            "height": 3
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

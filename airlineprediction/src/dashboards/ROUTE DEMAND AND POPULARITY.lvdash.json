@@ -1,0 +1,396 @@
+{
+  "datasets": [
+    {
+      "name": "97c64942",
+      "displayName": "Airline Route Demand Classification Summary",
+      "queryLines": [
+        "select demand_class,count(*) as routes from airline_gold.route_popularity\n",
+        "group by demand_class\n",
+        "order by routes desc"
+      ]
+    },
+    {
+      "name": "3d95a381",
+      "displayName": "Top Ten Most Frequent Airline Routes Dataset",
+      "queryLines": [
+        "select source_airport,destination_airport,route_frequency,airlines_operating from airline_gold.route_popularity\n",
+        "order by route_frequency desc\n",
+        "limit 10"
+      ]
+    },
+    {
+      "name": "5cc62a49",
+      "displayName": "Airline Route Popularity and Distance Metrics Dataset",
+      "queryLines": [
+        "SELECT\n",
+        "    source_airport,\n",
+        "    destination_airport,\n",
+        "    avg_distance_km,\n",
+        "    route_frequency,\n",
+        "    airlines_operating\n",
+        "FROM airline_gold.route_popularity\n",
+        "LIMIT 200"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "c23b8275",
+      "displayName": "Untitled Page",
+      "layout": [
+        {
+          "widget": {
+            "name": "5804dd9f",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-family: Times New Roman;font-size: 18px;\">**ROUTE DEMAND AND POPULARITY**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "c67b2794",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "97c64942",
+                  "fields": [
+                    {
+                      "name": "routes",
+                      "expression": "`routes`"
+                    },
+                    {
+                      "name": "demand_class",
+                      "expression": "`demand_class`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 10
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "routes",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "exact",
+                      "figures": 3
+                    }
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "demand_class"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "demand_class"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "93f1ce43",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3d95a381",
+                  "fields": [
+                    {
+                      "name": "route_frequency",
+                      "expression": "`route_frequency`"
+                    },
+                    {
+                      "name": "source_airport",
+                      "expression": "`source_airport`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 10
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_frequency",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "source_airport",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 1,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "53bda337",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5cc62a49",
+                  "fields": [
+                    {
+                      "name": "source_airport",
+                      "expression": "`source_airport`"
+                    },
+                    {
+                      "name": "destination_airport",
+                      "expression": "`destination_airport`"
+                    },
+                    {
+                      "name": "airlines_operating",
+                      "expression": "`airlines_operating`"
+                    },
+                    {
+                      "name": "avg_distance_km",
+                      "expression": "`avg_distance_km`"
+                    },
+                    {
+                      "name": "route_frequency",
+                      "expression": "`route_frequency`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 10
+                  }
+                ]
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "avg_distance_km",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "route_frequency",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "size": {
+                  "fieldName": "airlines_operating",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "source_airport"
+                  },
+                  {
+                    "fieldName": "destination_airport"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 5,
+            "width": 11,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
