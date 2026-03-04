@@ -157,7 +157,7 @@ Analyzes airport connectivity.
 
 Evaluates airline network reach.
 
-######Metrics include:
+###### Metrics include:
 
 - routes_per_airline
 - countries_served
@@ -168,7 +168,7 @@ Evaluates airline network reach.
 
 Measures demand characteristics.
 
-######Metrics include:
+###### Metrics include:
 
 - route_frequency
 - distance_category
